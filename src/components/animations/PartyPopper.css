@@ -1,0 +1,43 @@
+.party-popper-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.party-popper-origin {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 50%;
+  left: 50%;
+  margin: -10px 0 0 -10px;
+}
+
+.party-popper-streamer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--color);
+  border-radius: 2px;
+  animation: party-popper-burst 2.2s var(--delay, 0s) ease-out forwards;
+  transform-origin: 0 0;
+  opacity: 0;
+}
+
+@keyframes party-popper-burst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-80vmin) scale(2);
+  }
+}
